@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>To-doList</title>
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">✓</span>
+        <h1>TaskFlow</h1>
+      </div>
+      <p class="subtitle">Organize suas tarefas de forma simples</p>
+    </header>
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-number" id="totalTasks">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="completedTasks">0</span>
+        <span class="stat-label">Concluídas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" id="pendingTasks">0</span>
+        <span class="stat-label">Pendentes</span>
+      </div>
+    </section>
+     <form class="task-form" id="taskForm">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="Digite uma nova tarefa..."
+                    autocomplete="off"
+                    maxlength="100"
+                    required
+                >
+                <select id="prioritySelect">
+                    <option value="low">🟢 Baixa</option>
+                    <option value="medium" selected>🟡 Média</option>
+                    <option value="high">🔴 Alta</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-add">
+                <span>Adicionar</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </form>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="pending">Pendentes</button>
+            <button class="filter-btn" data-filter="completed">Concluídas</button>
+        </div>
+
+        <!-- Busca -->
+        <div class="search-container">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Buscar tarefas..."
+            >
+        </div>
+
+        <!-- Lista de Tarefas -->
+        <main class="task-list-container">
+            <ul class="task-list" id="taskList">
+                <!-- Tarefas serão inseridas aqui via JS -->
+            </ul>
+            
+            <!-- Estado Vazio -->
+            <div class="empty-state" id="emptyState">
+                <span class="empty-icon">📋</span>
+                <p>Nenhuma tarefa encontrada</p>
+                <span class="empty-hint">Adicione uma tarefa para começar!</span>
+            </div>
+        </main>
+
+        <!-- Ações em Massa -->
+        <footer class="bulk-actions" id="bulkActions">
+            <button class="btn-secondary" id="clearCompleted">
+                🗑️ Limpar concluídas
+            </button>
+            <button class="btn-danger" id="clearAll">
+                ⚠️ Limpar todas
+            </button>
+        </footer>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Editar Tarefa</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form class="modal-form" id="editForm">
+                <input type="hidden" id="editTaskId">
+                <div class="form-group">
+                    <label for="editTaskText">Descrição</label>
+                    <input type="text" id="editTaskText" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="editTaskPriority">Prioridade</label>
+                    <select id="editTaskPriority">
+                        <option value="low">🟢 Baixa</option>
+                        <option value="medium">🟡 Média</option>
+                        <option value="high">🔴 Alta</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEdit">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+
+
+
+
+
+  <script src="./assets/js/script.js"></script>
+</body>
+
+</html>
